@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Ayúdame a Ayudarte - Ecosistema Educativo</title>
+    
+    <link rel="icon" type="image/x-icon" href="assets/Mascota%20Ayudame%20a%20ayudarte-Sin%20fondo.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/Mascota%20Ayudame%20a%20ayudarte-Sin%20fondo.ico">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,87 +15,91 @@
 </head>
 <body>
 
-    <header class="navbar">
+    <nav class="navbar">
         <div class="logo-container">
-            <img src="assets/Ayudame a ayudarte-Logo sin fondo.png" alt="Logo Ayúdame a Ayudarte" class="main-logo-nav">
+            <img src="assets/Ayudame a ayudarte-Logo sin fondo.png" alt="Logo" class="main-logo-nav">
         </div>
-        <div id="user-profile-widget" class="user-profile-panel">
+        
+        <div id="user-profile-widget" class="user-profile-panel" style="display:none;">
             <span class="user-name-label"></span>
             <div class="profile-picture-circle">
                 <span class="profile-initials-text">TBD</span>
             </div>
         </div>
-    </header>
+    </nav>
 
-    <main class="container">
+    <div class="container">
         
-        <section id="view-login" class="view active">
-            <img src="assets/Mascota Ayudame a ayudarte-Sin fondo.png" alt="Mascota Ayúdame a Ayudarte" class="mascot-header">
+        <div id="view-login" class="view active">
+            <img src="assets/Mascota Ayudame a ayudarte-Sin fondo.png" alt="Mascota" class="mascot-header" onerror="this.style.display='none';">
             <h1>Bienvenido</h1>
-            <p class="subtitle">Accede a tu red de apoyo educativa personalizada.</p>
+            <p>Accede a tu red de apoyo educativa personalizada.</p>
             
             <div class="form-group">
-                <label for="login-email">Correo Electrónico</label>
+                <label>Correo Electrónico</label>
                 <input type="email" class="form-control" id="login-email" placeholder="ejemplo@correo.com">
             </div>
             <div class="form-group">
-                <label for="login-pass">Contraseña</label>
+                <label>Contraseña</label>
                 <input type="password" class="form-control" id="login-pass" placeholder="••••••••">
             </div>
 
-            <button class="btn btn-primary" onclick="handleLogin()">Iniciar Sesión</button>
+            <button class="btn" onclick="handleLogin()">Iniciar Sesión</button>
             
             <div class="demo-hints">
                 <p><strong>Cuentas demo:</strong><br>
                 Alumno: <code>alumno@ayuda.com</code> | Clave: 123</p>
             </div>
-        </section>
+        </div>
 
-        <section id="view-home" class="view">
+        <div id="view-home" class="view">
             <div class="dashboard-header">
                 <h1 id="welcome-title">¡Hola!</h1>
-                <p id="welcome-desc" class="subtitle"></p>
+                <p id="welcome-desc"></p>
             </div>
 
             <div id="alumno-options" class="role-section">
                 <div class="menu-grid">
                     <div class="menu-item" onclick="navigateTo('view-search-filters')">
-                        <div class="menu-icon-wrapper">🔍</div>
+                        <span class="menu-icon">🔍</span>
                         <span>Nueva Asesoría</span>
                     </div>
                     <div class="menu-item" onclick="navigateTo('view-my-classes')">
-                        <div class="menu-icon-wrapper">📅</div>
+                        <span class="menu-icon">📅</span>
                         <span>Mis Clases</span>
                     </div>
                 </div>
             </div>
 
             <div id="profesor-options" class="role-section" style="display: none;">
-                <button class="btn btn-outline" onclick="showModal('En Desarrollo', 'El panel docente para gestionar horarios está en construcción.', 'alert')">Mi Panel Docente</button>
+                <button class="btn btn-outline" onclick="showModal('En Desarrollo', 'El panel docente está en construcción.', 'alert')">Mi Panel Docente</button>
+            </div>
+            <div id="tutor-options" class="role-section" style="display: none;">
+                <button class="btn btn-outline" onclick="showModal('En Desarrollo', 'El centro de seguridad para padres está en construcción.', 'alert')">Centro de Seguridad</button>
             </div>
 
-            <button class="btn-text" onclick="logout()">Cerrar Sesión</button>
-        </section>
+            <button class="btn-text" onclick="logout()" style="margin-top: 30px;">Cerrar Sesión</button>
+        </div>
 
-        <section id="view-search-filters" class="view">
+        <div id="view-search-filters" class="view">
             <h1>Buscar Mentor</h1>
-            <p class="subtitle">Comencemos por tu objetivo de hoy.</p>
-            <div class="form-group search-group">
-                <label for="student-subject">¿Qué materia necesitas?</label>
+            <p>Comencemos por tu objetivo de hoy.</p>
+            <div class="form-group">
+                <label>¿Qué materia necesitas?</label>
                 <input type="text" class="form-control" id="student-subject" placeholder="Ej. Álgebra Lineal">
             </div>
-            <button class="btn btn-primary" onclick="navigateTo('view-test')">Siguiente</button>
+            <button class="btn" onclick="navigateTo('view-test')">Siguiente</button>
             <button class="btn-text" onclick="navigateTo('view-home')">Volver al inicio</button>
-        </section>
+        </div>
 
-        <section id="view-test" class="view">
+        <div id="view-test" class="view">
             <h1>Dynar Test</h1>
-            <p class="subtitle">Descubre tu idioma educativo seleccionando cómo retienes mejor la información.</p>
+            <p>Descubre tu idioma educativo seleccionando cómo retienes mejor la información.</p>
             
             <div class="test-container">
                 <div class="test-card" onclick="processMatch('Visual', event)">
                     <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                     </div>
                     <div class="card-content">
                         <strong>Aprendizaje Visual</strong>
@@ -101,7 +109,7 @@
 
                 <div class="test-card" onclick="processMatch('Auditivo', event)">
                     <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle></svg>
                     </div>
                     <div class="card-content">
                         <strong>Aprendizaje Auditivo</strong>
@@ -111,7 +119,7 @@
 
                 <div class="test-card" onclick="processMatch('Kinestésico', event)">
                     <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
                     </div>
                     <div class="card-content">
                         <strong>Aprendizaje Kinestésico</strong>
@@ -119,91 +127,90 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <section id="view-loading" class="view loader-view">
+        <div id="view-loading" class="view" style="text-align: center; padding-top: 40px;">
             <div class="mascot-loading-container">
-                <img src="assets/Mascota Ayudame a ayudarte-Sin fondo.jpg" alt="Buscando..." class="mascot-img-loading">
+                <img src="assets/Mascota%20Ayudame%20a%20ayudarte-Sin%20fondo.jpg" alt="Cargando" class="mascot-img-loading">
                 <div class="spinner"></div>
             </div>
-            <h2>Smart Matching</h2>
-            <p id="loading-text" class="subtitle loading-pulse">Conectando idiomas educativos...</p>
-        </section>
+            <h2 style="margin-top: 30px; color: var(--brand-teal);">Smart Matching</h2>
+            <p id="loading-text" style="color: var(--text-muted); font-weight: 500;">Conectando idiomas educativos...</p>
+        </div>
 
-        <section id="view-match" class="view">
-            <h1 class="text-teal">¡Match Ideal!</h1>
-            <div class="premium-card mentor-card">
+        <div id="view-match" class="view">
+            <h1 style="color: var(--brand-teal);">¡Match Ideal!</h1>
+            <div class="premium-card" style="margin-bottom: 20px;">
                 <h3 id="res-prof-name">Prof. Alejandro Mendoza</h3>
-                <p id="res-prof-subject" class="mentor-subject"></p>
+                <p id="res-prof-subject" style="font-weight:700; color: var(--text-dark); margin: 5px 0;"></p>
                 <div class="badges-container">
                     <span class="badge badge-trust">✓ Identidad Verificada</span>
                     <span class="badge badge-star">★ 4.9</span>
                 </div>
-                <hr class="divider">
-                <div class="match-tags-wrapper">
+                <div class="divider"></div>
+                <div>
                     <span class="match-tag" id="match-style-tag"></span>
-                    <span class="match-tag tag-primary">98% Afinidad</span>
+                    <span class="match-tag" style="background-color: var(--brand-teal); color: white; border: none;">98% Afinidad</span>
                 </div>
             </div>
 
             <div class="calendar-sim">
-                <h4>Selecciona un horario:</h4>
+                <h4 style="text-align: left; margin-bottom: 10px; color: var(--text-muted);">Selecciona un horario:</h4>
                 <div class="time-grid">
-                    <button class="time-slot" data-time="Hoy 4:00 PM" onclick="selectTime(this)">
+                    <div class="time-slot" data-time="Hoy 4:00 PM" onclick="selectTime(this)">
                         <span class="slot-day">Hoy</span>
                         <span class="slot-time">4:00 PM</span>
-                    </button>
-                    <button class="time-slot" data-time="Hoy 6:00 PM" onclick="selectTime(this)">
+                    </div>
+                    <div class="time-slot" data-time="Hoy 6:00 PM" onclick="selectTime(this)">
                         <span class="slot-day">Hoy</span>
                         <span class="slot-time">6:00 PM</span>
-                    </button>
-                    <button class="time-slot" data-time="Mañana 10:00 AM" onclick="selectTime(this)">
+                    </div>
+                    <div class="time-slot" data-time="Mañana 10:00 AM" onclick="selectTime(this)">
                         <span class="slot-day">Mañana</span>
                         <span class="slot-time">10:00 AM</span>
-                    </button>
+                    </div>
                 </div>
             </div>
 
-            <button id="btn-pay" class="btn btn-primary disabled" disabled onclick="navigateTo('view-payment')">Proceder al Pago</button>
+            <button id="btn-pay" class="btn disabled" disabled onclick="navigateTo('view-payment')">Proceder al Pago</button>
             <button class="btn-text" onclick="navigateTo('view-home')">Cancelar</button>
-        </section>
+        </div>
 
-        <section id="view-payment" class="view">
+        <div id="view-payment" class="view">
             <h1>Checkout Seguro</h1>
             <div class="receipt">
                 <div class="receipt-row"><span>Asesoría Académica (1h)</span> <span>$150.00</span></div>
                 <div class="receipt-row"><span>Servicios de Plataforma</span> <span>$25.00</span></div>
-                <hr class="divider">
-                <div class="receipt-row receipt-total">
+                <div class="divider"></div>
+                <div class="receipt-row" style="font-weight:800; font-size: 1.15rem; color: var(--brand-teal);">
                     <span>Total a Pagar</span> <span>$175.00</span>
                 </div>
             </div>
-            <p class="security-note">🔒 Transacción protegida por protocolos de seguridad bancaria.</p>
-            <button class="btn btn-primary" onclick="confirmPayment()">Confirmar y Agendar</button>
+            <p style="font-size:0.8rem; margin-top:15px; color: var(--text-muted);">Transacción protegida por protocolos de seguridad.</p>
+            <button class="btn" onclick="confirmPayment()" style="margin-top: 20px;">Confirmar y Agendar</button>
             <button class="btn-text" onclick="navigateTo('view-home')">← Cancelar operación</button>
-        </section>
+        </div>
 
-        <section id="view-my-classes" class="view">
+        <div id="view-my-classes" class="view">
             <h1>Mis Clases</h1>
-            <p class="subtitle">Selecciona una clase para ver el perfil de tu docente.</p>
+            <p>Selecciona una clase para ver el perfil de tu docente.</p>
             
             <div id="classes-container" class="classes-list"></div>
             
-            <div id="no-classes-msg" class="empty-state">
-                <div class="empty-icon">📅</div>
-                <p>Aún no tienes clases agendadas.</p>
+            <div id="no-classes-msg" style="display:none; padding: 40px 0;">
+                <p style="margin-bottom: 20px;">Aún no tienes clases agendadas.</p>
                 <button class="btn btn-outline" onclick="navigateTo('view-search-filters')">Buscar mi primera clase</button>
             </div>
             
-            <button class="btn-text" onclick="navigateTo('view-home')">← Volver al Menú</button>
-        </section>
+            <button class="btn-text" onclick="navigateTo('view-home')" style="margin-top: 20px;">← Volver al Menú</button>
+        </div>
 
-    </main>
+    </div>
 
     <div id="custom-modal" class="modal-overlay">
-        <div class="modal-content">
+        <div class="modal-content premium-card">
             <h3 id="modal-title">Atención</h3>
-            <div id="modal-message"></div>
+            <div id="modal-message">Mensaje aquí.</div>
             <div class="modal-actions" id="modal-actions"></div>
         </div>
     </div>
